@@ -20,12 +20,9 @@ To be written...
 Using docker compose:
 
 ```bash
-export SYNCOOR_AUTH_TOKEN="your-secret-token"
 export KURTOSIS_API_AUTH_TOKEN="$(cat "${XDG_CONFIG_HOME:-$HOME/.config}/kurtosis/api-auth-token")"
 docker compose up -d
 ```
-
-`SYNCOOR_AUTH_TOKEN` is the bearer token `syncoor-run` uses to report to `syncoor-server`. It is required and must not be empty; you can also set it in a `.env` file (see `.env.example`).
 
 Kurtosis 1.23.0 and newer require an auth token on the engine. The `syncoor-run` container cannot read the token file the Kurtosis CLI keeps on the host, so it is passed through `KURTOSIS_API_AUTH_TOKEN`. On macOS the file is at `~/Library/Application Support/kurtosis/api-auth-token`.
 

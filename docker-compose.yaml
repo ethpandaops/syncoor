@@ -7,10 +7,11 @@ services:
     container_name: syncoor-server
     ports:
       - "${SYNCOOR_SERVER_PORT:-10001}:8080"
+    # Pass --auth-token only when SYNCOOR_AUTH_TOKEN is set; leave it empty to disable auth
+    entrypoint: ["/bin/sh", "-c", 'exec syncoor "$$@" $${SYNCOOR_AUTH_TOKEN:+--auth-token "$$SYNCOOR_AUTH_TOKEN"}', "syncoor"]
     command: [
       "server",
       "--listen", ":8080",
-      "--auth-token", "${SYNCOOR_AUTH_TOKEN:?set SYNCOOR_AUTH_TOKEN (see .env.example)}",
       "--log-level", "${LOG_LEVEL:-info}",
       "--mock"
     ]
@@ -35,13 +36,14 @@ services:
     container_name: syncoor-run
     depends_on:
       - syncoor-server
+    # Pass --server-auth only when SYNCOOR_AUTH_TOKEN is set
+    entrypoint: ["/bin/sh", "-c", 'exec syncoor "$$@" $${SYNCOOR_AUTH_TOKEN:+--server-auth "$$SYNCOOR_AUTH_TOKEN"}', "syncoor"]
     command: [
       "sync",
       "--network", "${NETWORK:-hoodi}",
       "--el-client", "${EL_CLIENT:-geth}",
       "--cl-client", "${CL_CLIENT:-teku}",
       "--server", "http://host.docker.internal:${SYNCOOR_SERVER_PORT:-10001}",
-      "--server-auth", "${SYNCOOR_AUTH_TOKEN:?set SYNCOOR_AUTH_TOKEN (see .env.example)}",
       "--log-level", "${LOG_LEVEL:-info}",
       "--report-dir", "/app/reports",
       "--label", "environment=local"
