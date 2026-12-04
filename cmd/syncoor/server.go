@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 
@@ -9,6 +10,9 @@ import (
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/cobra"
 )
+
+// ErrEmptyAuthToken is returned when --auth-token is set to an empty value
+var ErrEmptyAuthToken = errors.New("--auth-token must not be empty when set")
 
 type ServerConfig struct {
 	ListenAddr  string
@@ -31,7 +35,7 @@ func NewServerCommand() *cobra.Command {
 		Long:  `Starts an HTTP server that receives sync test progress from distributed sync runners.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if cmd.Flags().Changed("auth-token") && strings.TrimSpace(cfg.AuthToken) == "" {
-				return fmt.Errorf("--auth-token must not be empty when set")
+				return ErrEmptyAuthToken
 			}
 			return runServer(cmd.Context(), cfg)
 		},

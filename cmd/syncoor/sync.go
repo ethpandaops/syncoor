@@ -17,6 +17,9 @@ import (
 	"github.com/spf13/cobra"
 )
 
+// ErrEmptyServerAuth is returned when --server-auth is set to an empty value
+var ErrEmptyServerAuth = errors.New("--server-auth must not be empty when set")
+
 func NewSyncCommand() *cobra.Command {
 	var (
 		// Sync command flags
@@ -67,7 +70,7 @@ Exit codes:
   125 - Container crash (EL or CL container crashed)`,
 		PreRunE: func(cmd *cobra.Command, args []string) error {
 			if cmd.Flags().Changed("server-auth") && strings.TrimSpace(serverAuth) == "" {
-				return fmt.Errorf("--server-auth must not be empty when set")
+				return ErrEmptyServerAuth
 			}
 			return nil
 		},
