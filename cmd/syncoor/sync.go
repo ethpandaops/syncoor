@@ -17,6 +17,9 @@ import (
 	"github.com/spf13/cobra"
 )
 
+// ErrEmptyServerAuth is returned when --server-auth is set to an empty value
+var ErrEmptyServerAuth = errors.New("--server-auth must not be empty when set")
+
 func NewSyncCommand() *cobra.Command {
 	var (
 		// Sync command flags
@@ -65,6 +68,12 @@ Exit codes:
   123 - Network start failure (network failed to start, error report saved)
   124 - Timeout (sync operation timed out)
   125 - Container crash (EL or CL container crashed)`,
+		PreRunE: func(cmd *cobra.Command, args []string) error {
+			if cmd.Flags().Changed("server-auth") && strings.TrimSpace(serverAuth) == "" {
+				return ErrEmptyServerAuth
+			}
+			return nil
+		},
 		Run: func(cmd *cobra.Command, args []string) {
 			// Create cancellable context for signal handling
 			ctx, cancel := context.WithCancel(context.Background())
