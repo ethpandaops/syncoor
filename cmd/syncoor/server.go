@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/ethpandaops/syncoor/pkg/api"
 	"github.com/sirupsen/logrus"
@@ -29,6 +30,9 @@ func NewServerCommand() *cobra.Command {
 		Short: "Run the centralized syncoor server",
 		Long:  `Starts an HTTP server that receives sync test progress from distributed sync runners.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if cmd.Flags().Changed("auth-token") && strings.TrimSpace(cfg.AuthToken) == "" {
+				return fmt.Errorf("--auth-token must not be empty when set")
+			}
 			return runServer(cmd.Context(), cfg)
 		},
 	}
