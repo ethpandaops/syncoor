@@ -249,7 +249,7 @@ func (s *Streamer) logClientMessage(clientType, message string) {
 	switch strings.ToLower(clientType) {
 	case "geth", "nethermind", "besu", "erigon", "reth", "ethrex", "nimbusel":
 		emoji = "🔵" // Execution layer clients
-	case "lighthouse", "prysm", "teku", "nimbus", "lodestar", "grandine":
+	case "lighthouse", "prysm", "teku", "nimbus", "lodestar", "grandine", "ethlambda":
 		emoji = "🟣" // Consensus layer clients
 	default:
 		emoji = "🟡" // Unknown/fallback
