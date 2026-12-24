@@ -9,9 +9,9 @@ on:
         default: '"hoodi"'
         type: string
       el-client:
-        description: 'Comma-separated list of execution layer clients (geth,besu,nethermind,erigon,reth)'
+        description: 'Comma-separated list of execution layer clients (geth,besu,nethermind,erigon,reth,ethrex)'
         required: false
-        default: '"geth","reth","nethermind","besu","erigon"'
+        default: '"geth","reth","nethermind","besu","erigon","ethrex"'
         type: string
       cl-client:
         description: 'Comma-separated list of consensus layer clients (lighthouse,teku,prysm,nimbus,lodestar,grandine,ethlambda)'
@@ -80,7 +80,8 @@ jobs:
               "erigon",
               "geth",
               "nethermind",
-              "reth"
+              "reth",
+              "ethrex"
           '))}}
         cl-client: >-
           ${{
