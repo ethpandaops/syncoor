@@ -14,9 +14,9 @@ on:
         default: '"geth","reth","nethermind","besu","erigon"'
         type: string
       cl-client:
-        description: 'Comma-separated list of consensus layer clients (lighthouse,teku,prysm,nimbus,lodestar,grandine)'
+        description: 'Comma-separated list of consensus layer clients (lighthouse,teku,prysm,nimbus,lodestar,grandine,ethlambda)'
         required: false
-        default: '"lighthouse","teku","prysm","nimbus","lodestar","grandine"'
+        default: '"lighthouse","teku","prysm","nimbus","lodestar","grandine","ethlambda"'
         type: string
       run-timeout:
         description: 'Timeout for the sync test'
@@ -90,7 +90,8 @@ jobs:
               "prysm",
               "nimbus",
               "lodestar",
-              "grandine"
+              "grandine",
+              "ethlambda"
           '))}}
 
     steps:

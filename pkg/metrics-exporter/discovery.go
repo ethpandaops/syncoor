@@ -167,10 +167,12 @@ func (s *ServiceDiscovery) DiscoverServicesWithNames(
 
 	// Set default ports if not populated
 	if clEndpoint.InternalPort == 0 {
-		// Special handling for Prysm - use HTTP port (3500) instead of RPC port (4000)
-		if s.isPrysmClient(clServiceName) {
-			clEndpoint.InternalPort = 3500 // Prysm HTTP API port
-		} else {
+		switch {
+		case s.isPrysmClient(clServiceName):
+			clEndpoint.InternalPort = 3500 // Prysm HTTP API port, instead of its RPC port (4000)
+		case s.isEthlambdaClient(clServiceName):
+			clEndpoint.InternalPort = 5052 // ethlambda beacon API port
+		default:
 			clEndpoint.InternalPort = 4000 // Default CL beacon port
 		}
 		clEndpoint.Protocol = ProtocolHTTP
@@ -467,4 +469,9 @@ func (s *ServiceDiscovery) convertVolumeMounts(kurtosisVols []kurtosis.VolumeMou
 func (s *ServiceDiscovery) isPrysmClient(serviceName string) bool {
 	// Check if the service name contains "prysm" (case-insensitive)
 	return strings.Contains(strings.ToLower(serviceName), "prysm")
+}
+
+// isEthlambdaClient checks if the service is an ethlambda consensus client
+func (s *ServiceDiscovery) isEthlambdaClient(serviceName string) bool {
+	return strings.Contains(strings.ToLower(serviceName), "ethlambda")
 }

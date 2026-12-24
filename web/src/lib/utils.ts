@@ -140,6 +140,7 @@ export function getClientDisplayName(info: ClientInfo): string {
     'nimbus': 'Nimbus',
     'lodestar': 'Lodestar',
     'grandine': 'Grandine',
+    'ethlambda': 'ethlambda',
   };
 
   // Check if we have a known client type

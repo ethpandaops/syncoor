@@ -57,7 +57,7 @@ inputs:
     default: 'geth'
 
   cl-client:
-    description: 'Consensus layer client type (lighthouse, teku, prysm, nimbus, lodestar, grandine)'
+    description: 'Consensus layer client type (lighthouse, teku, prysm, nimbus, lodestar, grandine, ethlambda)'
     required: false
     default: 'teku'
 
